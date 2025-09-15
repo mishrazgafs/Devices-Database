@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Device Database</title>
+  <link rel="icon" href="favicon.ico" type="favicon">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PASSWORD / LANDING -->
+  <main id="landing">
+    <div class="card login-card">
+      <img src="smartphone.png" alt="Smartphone" width="300">
+      <h1>Enter the Login Password</h1>
+      <input id="passwordInput" type="password" placeholder="Password" autocomplete="off" />
+      <button id="passwordBtn">Enter</button>
+    </div>
+  </main>
+
+  <!-- MAIN APP (hidden until correct password) -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="left-controls">
+        <button class="tab-btn active" data-view="top">Top devices</button>
+        <button class="tab-btn" data-view="recent">Recent devices</button>
+        <button class="tab-btn" data-view="hotspot">Hotspot connected</button>
+      </div>
+      <div class="right-controls">
+        <input id="searchInput" type="search" placeholder="Search devices..." />
+      </div>
+    </header>
+
+    <section id="content" class="content">
+      <!-- Top Devices grid view -->
+      <div id="topView" class="view">
+        <div id="deviceGrid" class="device-grid">
+          <!-- JS inserts device cards -->
+        </div>
+      </div>
+
+      <!-- Recent devices view -->
+      <div id="recentView" class="view hidden">
+        <h2 class="section-title">Recent Devices</h2>
+        <ul id="recentList" class="list"></ul>
+        <div class="controls-row">
+          <button id="clearRecent" class="small secondary">Clear Recent</button>
+        </div>
+      </div>
+
+      <!-- Hotspot devices view -->
+      <div id="hotspotView" class="view hidden">
+        <h2 class="section-title">Hotspot Connected Devices</h2>
+        <ul id="hotspotList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- Watermark -->
+    <div class="watermark">@FAKESITE</div>
+
+    <!-- Device Modal -->
+    <div id="deviceModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <!-- Close button -->
+        <button class="modal-close" id="modalClose" title="Close">✕</button>
+
+        <!-- Smartphone image -->
+        <img src="smartphone.png" alt="Device Icon" class="icon" />
+
+        <!-- Right side content -->
+        <div id="modalContent">
+          <p class="device-name">Device Name</p>
+          <p class="device-meta">Device ID: 12345</p>
+
+          <div class="options">
+            <button class="tab-btn">Clone Device</button>
+            <button class="tab-btn">Monitor Device</button>
+            <button class="tab-btn">Add to Hotspot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
